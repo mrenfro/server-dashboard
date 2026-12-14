@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#252d35">
+  <title>Server Dashboard</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='5' width='28' height='9' rx='2' fill='%23313a44'/%3E%3Crect x='2' y='18' width='28' height='9' rx='2' fill='%23313a44'/%3E%3Ccircle cx='8' cy='9.5' r='2.2' fill='%234bd37b'/%3E%3Ccircle cx='8' cy='22.5' r='2.2' fill='%23f2a93b'/%3E%3Crect x='13' y='8' width='12' height='3' rx='1' fill='%23f1de6b'/%3E%3Crect x='13' y='21' width='12' height='3' rx='1' fill='%23f1de6b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="topbar" id="topbar" hidden>
+    <a class="brand" href="#overview" aria-label="Server Dashboard home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-name">Server Dashboard</span>
+    </a>
+    <nav class="tabs" id="tabs" aria-label="Sections">
+      <a href="#overview" data-tab="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/></svg><span>Servers</span></a>
+      <a href="#updates" data-tab="updates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg><span>Updates</span></a>
+      <a href="#apps" data-tab="apps"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M17 13.5v7M13.5 17h7"/></svg><span>Apps</span></a>
+      <a href="#health" data-tab="health"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 5 6v5.5c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6l-7-2.5Z"/><path d="m9 12 2 2 4-4"/></svg><span>Health</span></a>
+      <a href="#commands" data-tab="commands"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="m7 9.5 3 2.5-3 2.5M12.5 15H17"/></svg><span>Commands</span></a>
+      <a href="#activity" data-tab="activity" class="secondary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg><span>Activity</span><b class="tab-badge" data-jobs-badge hidden></b></a>
+      <a href="#setup" data-tab="setup" class="secondary"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>Setup</span></a>
+    </nav>
+    <div class="top-icons">
+      <a href="#activity" data-tab="activity" aria-label="Activity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg><b class="tab-badge" data-jobs-badge hidden></b></a>
+      <a href="#setup" data-tab="setup" aria-label="Setup"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></a>
+    </div>
+    <button class="btn ghost small" id="logout" type="button">Sign out</button>
+  </header>
+
+  <main id="view" class="view" tabindex="-1"></main>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <dialog class="sheet" id="log-sheet" aria-labelledby="log-title">
+    <div class="sheet-head">
+      <span class="led" id="log-led" aria-hidden="true"></span>
+      <div class="sheet-title">
+        <h2 id="log-title">Job</h2>
+        <p id="log-sub"></p>
+      </div>
+      <button class="btn ghost small" type="button" data-action="close-log">Close</button>
+    </div>
+    <pre class="console" id="log-body" tabindex="0"></pre>
+  </dialog>
+
+  <dialog class="modal" id="modal" aria-labelledby="modal-title">
+    <form method="dialog" id="modal-form">
+      <h2 id="modal-title"></h2>
+      <div id="modal-body"></div>
+      <div class="modal-actions">
+        <button class="btn primary" value="ok" type="submit" id="modal-ok">OK</button>
+        <button class="btn ghost" value="cancel" type="submit" id="modal-cancel" formnovalidate>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+  <script src="features.js"></script>
+</body>
+</html>
